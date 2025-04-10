@@ -1,0 +1,9 @@
+
+
+.invalid-feedback{
+	color: #e53935 ;
+}
+
+.contenido{
+	min-height:calc(100vh - calc(17rem + 1px));
+}

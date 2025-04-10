@@ -1,0 +1,51 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+//Alerts
+@import "~sweetalert2/src/sweetalert2";
+
+// Variables
+@import 'variables';
+
+li.nav-item.active{
+ background-color:mix(black, $primary, 20%);
+}
+
+li.active{
+  background-color:mix(white, $primary, 80%);
+}
+
+li.nav-item:hover{
+  background-color: mix(white, $primary, 20%);
+}
+
+//INICIO--Para submenu
+.dropdown-submenu {
+    position: relative;
+  }
+  
+  .dropdown-submenu a::after {
+    transform: rotate(-90deg);
+    position: absolute;
+    right: 6px;
+    top: .8em;
+  }
+  
+  .dropdown-submenu .dropdown-menu {
+    top: 0;
+    margin-left: .1rem;
+    margin-right: .1rem;
+  }  
+
+  .dropdown-submenu-left {
+    left: 100%;
+  }  
+
+  .dropdown-submenu-rigth {
+    right: 100%;
+  } 
+
+//FIN--Para submenu
+
+// Bootstrap
+@import '../../bootstrap/scss/bootstrap';
