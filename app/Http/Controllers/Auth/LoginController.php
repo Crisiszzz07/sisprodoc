@@ -93,4 +93,15 @@ class LoginController extends Controller
             $this->username() => [trans('auth.active')],
         ]);
     }
+/**
+ * Intercepta el cierre de sesión y fuerza la redirección a la subruta.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return mixed
+ */
+protected function loggedOut(\Illuminate\Http\Request $request)
+{
+    return redirect('/sisprodoc');
+}
+
 }

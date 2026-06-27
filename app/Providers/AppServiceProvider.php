@@ -25,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        // Usamos el namespace completo con la barra inicial para evitar errores de importación
+    \Illuminate\Support\Facades\URL::forceRootUrl(config('app.url'));
+
+    if (str_contains(config('app.url'), 'https://')) {
+        \Illuminate\Support\Facades\URL::forceScheme('https');
+    }	
     }
 }

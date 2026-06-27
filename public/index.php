@@ -59,7 +59,16 @@ $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 $response = $kernel->handle(
     $request = Illuminate\Http\Request::capture()
 );
+// INTERCEPCION GLOBAL: Modifica todo el HTML antes de enviarlo
+if (method_exists($response, 'getContent') && method_exists($response, 'setContent')) {
+    $content = $response->getContent();
 
+    // Expresión regular inteligente: busca el dominio de la u, pero 
+    // SOLO si NO está seguido ya por 'sisprodoc/' (evita duplicar rutas)
+    $content = preg_replace('#(https://gisistinfo\.unicartagena\.edu\.co/)(?!sisprodoc/)#', '$1sisprodoc/', $content);
+
+    $response->setContent($content);
+}
 $response->send();
 
 $kernel->terminate($request, $response);
