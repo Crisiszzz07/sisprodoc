@@ -65,7 +65,7 @@ if (method_exists($response, 'getContent') && method_exists($response, 'setConte
 
     // Expresión regular inteligente: busca el dominio de la u, pero 
     // SOLO si NO está seguido ya por 'sisprodoc/' (evita duplicar rutas)
-    $content = preg_replace('#(https://gisistinfo\.unicartagena\.edu\.co/)(?!sisprodoc/)#', '$1sisprodoc/', $content);
+    $content = preg_replace('#(https://gisistinfo\.unicartagena\.edu\.co)(?!/sisprodoc)#', '$1/sisprodoc', $content);
 
     $response->setContent($content);
 }
